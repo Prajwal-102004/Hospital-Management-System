@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Bed Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🏥 Hospital Bed Management</h1>
+        <p>Real-Time Hospital Bed Monitoring System</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#bedManagement">Bed Management</a>
+        <a href="#patients">Patients</a>
+        <a href="#reservations">Reservations</a>
+    </nav>
+
+    <main>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+            <h2>Dashboard Overview</h2>
+
+            <div class="dashboard">
+
+                <div class="card total">
+                    <h3>Total Beds</h3>
+                    <p id="totalBeds">100</p>
+                </div>
+
+                <div class="card available">
+                    <h3>Available Beds</h3>
+                    <p id="availableBeds">60</p>
+                </div>
+
+                <div class="card occupied">
+                    <h3>Occupied Beds</h3>
+                    <p id="occupiedBeds">30</p>
+                </div>
+
+                <div class="card reserved">
+                    <h3>Reserved Beds</h3>
+                    <p id="reservedBeds">10</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bed Management -->
+        <section id="bedManagement" class="content-section">
+            <h2>🛏️ Bed Management</h2>
+
+            <form id="bedForm">
+                <input type="text" id="bedNumber"
+                    placeholder="Enter Bed Number" required>
+
+                <select id="ward" required>
+                    <option value="">Select Ward</option>
+                    <option value="General Ward">General Ward</option>
+                    <option value="ICU">ICU</option>
+                    <option value="Emergency Ward">Emergency Ward</option>
+                    <option value="Private Ward">Private Ward</option>
+                </select>
+
+                <button type="submit">Add Bed</button>
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bed Number</th>
+                            <th>Ward</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bedList">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Patient Management -->
+        <section id="patients" class="content-section">
+            <h2>👨‍⚕️ Patient Management</h2>
+
+            <form id="patientForm">
+                <input type="text" id="patientName"
+                    placeholder="Patient Name" required>
+
+                <input type="number" id="patientAge"
+                    placeholder="Patient Age" min="1" max="120" required>
+
+                <input type="tel" id="patientPhone"
+                    placeholder="Phone Number" required>
+
+                <button type="submit">Register Patient</button>
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Phone</th>
+                            <th>Bed Number</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientList">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reservations -->
+        <section id="reservations" class="content-section">
+            <h2>📅 Bed Reservations</h2>
+
+            <form id="reservationForm">
+
+                <input type="text" id="reservationName"
+                    placeholder="Patient Name" required>
+
+                <input type="date" id="reservationDate" required>
+
+                <select id="reservationBed" required>
+                    <option value="">Select Available Bed</option>
+                </select>
+
+                <button type="submit">Reserve Bed</button>
+
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Bed Number</th>
+                            <th>Reservation Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reservationList">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
